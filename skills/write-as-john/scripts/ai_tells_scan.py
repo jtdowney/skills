@@ -152,6 +152,23 @@ RULES = [
      _r(r"\b(?:is|are|was|were|be|been|being|has been|have been|had been|will be)\s+(?:\w+ly\s+)?(?:\w+ed|written|given|taken|seen|shown|known|made|held|found|built|sent|kept|left|drawn|driven|chosen|brought)\b(?=\s+by\b|\s|[.,;])"),
      "Check whether the actor should be named. Some passives are correct."),
 
+    # --- Rhythm and stock moves -----------------------------------------------
+    ("stock-doing-work", "Stock move", "high",
+     _r(r"\bdoing\s+(?:a\s+lot\s+of|some|real|most\s+of\s+the|the)\s+(?:heavy\s+)?(?:work|lifting)\b"),
+     "Meta-commentary on a word. Just define the term."),
+    ("stock-colon-reveal", "Stock move", "med",
+     _r(r"\b(?:one|the\s+(?:only|real|big|other))\s+(?:wrinkle|catch|problem|twist|trick|difference|caveat|snag)\s*:"),
+     "Announces a twist instead of stating it. Lead with the fact."),
+    ("stock-quietly", "Stock move", "low",
+     _r(r"\bquietly\b"),
+     "Personifying adverb ('quietly followed me'). Usually decorative."),
+    ("stock-exactly", "Stock move", "low",
+     _r(r"\bexactly\s+the\s+(?:kind|sort|type)\s+of\b"),
+     "Intensifier setup. Name the thing."),
+    ("stock-rather-than", "Stock move", "low",
+     _r(r"\brather\s+than\b"),
+     "Fine once. Several per post reads as a tic; vary with 'instead of' or restructure."),
+
     # --- Formatting -----------------------------------------------------------
     ("fmt-emdash", "Formatting", "high",
      _r(r"—|\s–\s"),
@@ -261,6 +278,27 @@ def scan(raw):
             "match": hit.strip(), "context": ctx,
             "fix": "Triplet. Check whether two of the three say the same thing.",
         })
+
+    # Staccato runs: 3+ consecutive short sentences in one paragraph.
+    # Blank link targets and bare URLs (same length) so their dots don't split sentences.
+    prose = re.sub(r"\]\([^)\s]*\)|https?://\S+", lambda m: " " * len(m.group(0)), text)
+    for para in re.finditer(r"[^\n]+(?:\n(?!\s*\n)[^\n]+)*", prose):
+        sents = list(re.finditer(r"[^.!?]+[.!?]+", para.group(0)))
+        run = []
+        for s in sents + [None]:
+            if s is not None and len(s.group(0).split()) <= 6:
+                run.append(s)
+                continue
+            if len(run) >= 3:
+                start, end = para.start() + run[0].start(), para.start() + run[-1].end()
+                ctx, hit = snippet(text, start, end, width=0)
+                findings.append({
+                    "id": "staccato-run", "category": "Rhythm", "severity": "med",
+                    "line": line_of(text, start), "start": start, "end": end,
+                    "match": hit.strip(), "context": ctx,
+                    "fix": "Run of clipped sentences. Merge into one sentence that carries the rhythm.",
+                })
+            run = []
 
     findings = dedupe(findings)
 

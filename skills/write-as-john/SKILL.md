@@ -88,6 +88,8 @@ Two cautions the scanner cannot give you. First, its word list is era-specific a
 De-AI-ing a draft has a characteristic failure: you end up with clipped, samey, declarative sentences that read like a ransom note. Read the result start to finish and ask:
 
 - Does the first sentence answer the question, or set up an answer?
+- Any runs of three short sentences, or three same-shaped sentences in a row (one per category)? Merge them. See section 13 of `references/ai-tells.md`.
+- Does every paragraph end on a punchline? Keep one per piece at most.
 - Would John say this out loud in a meeting? Read the opening aloud.
 - Is any sentence unfalsifiable? If it could be true of any company, any policy, any vendor, cut it or make it specific.
 - Do sentence lengths vary? Human prose has an uneven rhythm. Two long sentences and a short one is a pattern; five medium ones in a row is a machine.

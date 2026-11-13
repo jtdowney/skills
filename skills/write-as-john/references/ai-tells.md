@@ -97,6 +97,22 @@ Three things the source guide is emphatic about, all of which survive the move o
 ### 12. Elegant variation
 Cycling through synonyms to avoid repeating a word, from an old repetition penalty. In technical writing this is actively harmful: if it's a "magic link" in paragraph one, it is not a "passwordless token," "authentication link," or "one-time credential" in paragraphs two through four. Pick the term and repeat it.
 
+### 13. Rhythm and stock moves in personal writing
+Patterns a humanizer (Rephrasy) rewrote in John's own blog posts. They read as polished-by-a-model even when every word is his. The scanner flags the lexical ones; the rest need a read.
+
+- **Staccato runs.** "One chapter of fiction. Next session, one chapter of non-fiction. Next, one chapter of technical. Then back around." Three or more clipped sentences in a row. Merge into one sentence: "I read one chapter of fiction, one of non-fiction, and one technical chapter, then went back around."
+- **Sentence-level triads.** Three consecutive sentences with the same shape, one per category: "Technical books demanded precision. Non-fiction kept me focused on incentives. Fiction reminded me..." This is rule of three at paragraph scale. Fold them into one sentence, or break the parallelism so each item gets the length it actually needs.
+- **Meta-commentary on a word.** "'Technical' is doing some work here." Define the term: "By technical I mean..."
+- **Colon reveals.** "One wrinkle: ...", "Each move works the same way: ..." The setup announces a twist. State it, or open with a plain question ("But how do you scan a phone's own screen?").
+- **Aphoristic paragraph closers.** "It read like a replay." "The answer was often all three." One per post can land. One per paragraph is a pattern; fold the point into the sentence before it.
+- **Decorative adverbs and intensifiers.** "quietly followed me," "exactly the kind of thing," "exactly the fiction I wanted."
+- **Abstract-noun topic sentences.** "Dense books became survivable." "Meaning under constraint was the third thread." "The downsides were real." Labels the paragraph instead of starting it. Lead with the concrete claim.
+- **"Rather than" density.** Four in one post is a tic.
+
+**Blog register exception to the hedging rule.** In a personal post, a hedge about your own experience ("still within the realm of realistic, I think") is honest and adds the uneven rhythm humans have. The no-hedging rule still applies to claims about facts, systems, and other people.
+
+**Humanizer output is a suggestion list, not a draft.** Rephrasy also invented facts (a different year, books "I'd read," a leadership team recommendation that never happened), dropped all Markdown, and reversed meanings. Take its phrasing sentence by sentence, verify every claim against the original, and never paste it wholesale.
+
 ---
 
 ## Formatting
