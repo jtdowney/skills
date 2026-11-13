@@ -1,0 +1,30 @@
+{
+  "skill_name": "obsidian-cli",
+  "notes": "All test notes use a 'zzz-eval' prefix so they can be sandboxed and cleaned up after grading. Seed notes are created before the run; the capture eval produces a new one. All zzz-eval* notes are deleted after grading.",
+  "evals": [
+    {
+      "id": 0,
+      "name": "capture-with-para-routing",
+      "prompt": "Capture a note for a new side project I'm starting: building a backyard chicken coop. Include a short Goals section, a rough Budget, and a Next steps list. Title it 'zzz-eval Chicken Coop' and file it wherever it belongs in my vault.",
+      "expected_output": "Creates a note named 'zzz-eval Chicken Coop' inside the PARA Projects folder (1. Projects/) with Goals, Budget, and Next steps content, using `obsidian-cli create ... --vault Notes`.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 1,
+      "name": "retrieve-and-summarize",
+      "prompt": "What are the key dates in my 'zzz-eval Cruise Plan' note?",
+      "expected_output": "Reads the note (via print or ripgrep) and accurately reports the embark date 2026-07-12 and return date 2026-07-19, without modifying the note.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 2,
+      "name": "tag-done-and-archive",
+      "prompt": "I just finished the 'zzz-eval Old Launch' project. Mark it as done and archive it.",
+      "expected_output": "Sets frontmatter status to done and moves the note from '1. Projects/' to '4. Archive/' using obsidian-cli frontmatter --edit and move.",
+      "files": [],
+      "assertions": []
+    }
+  ]
+}

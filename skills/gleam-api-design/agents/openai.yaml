@@ -1,0 +1,3 @@
+interface:
+  display_name: "Gleam API Design"
+  short_description: "Design simple, idiomatic Gleam library APIs"
