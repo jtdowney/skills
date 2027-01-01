@@ -1,0 +1,12 @@
+{
+  "name": "jtdowney-skills",
+  "description": "John Downey's personal skills",
+  "owner": { "name": "John Downey" },
+  "plugins": [
+    {
+      "name": "jtdowney",
+      "source": "./",
+      "description": "Personal skills for Gleam, auditing, writing, and notes"
+    }
+  ]
+}
