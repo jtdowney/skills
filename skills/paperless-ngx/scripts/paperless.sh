@@ -35,13 +35,14 @@ cmd_search() {
   local query="${1:?Usage: search <query> [page]}"
   local page="${2:-1}"
   local encoded_query
-  encoded_query=$(python3 -c "import urllib.parse; print(urllib.parse.quote('$query'))")
+  encoded_query=$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1]))' "$query")
   local result
   result=$(_curl "${PAPERLESS_URL}/api/documents/?query=${encoded_query}&page=${page}&page_size=25")
   echo "$result" | python3 -c "
-import sys, json
+import sys, json, shlex
+query, page = sys.argv[1], int(sys.argv[2])
 data = json.load(sys.stdin)
-print(f\"Found {data['count']} results (page ${page}):\n\")
+print(f\"Found {data['count']} results (page {page}):\n\")
 for doc in data.get('results', []):
     tags = ', '.join(str(t) for t in doc.get('tags', []))
     hit = doc.get('__search_hit__', {})
@@ -50,8 +51,8 @@ for doc in data.get('results', []):
     print(f\"       Created: {doc.get('created', 'N/A')}  Correspondent: {doc.get('correspondent', 'N/A')}  Tags: [{tags}]  Score: {score}\")
     print()
 if data.get('next'):
-    print(f\"More results available. Use: search '{query}' $((${page}+1))\")
-"
+    print(f\"More results available. Use: search {shlex.quote(query)} {page + 1}\")
+" "$query" "$page"
 }
 
 cmd_get() {
