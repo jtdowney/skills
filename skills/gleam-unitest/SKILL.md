@@ -1,5 +1,5 @@
 ---
-name: unitest
+name: gleam-unitest
 description: Use when writing, running, filtering, or configuring Gleam tests in a project that depends on unitest, or when migrating from gleeunit to unitest. Also use when Gleam tests tagged slow or integration are not skipped, a test returning Error passes, or a run stops with "No tests matched" or "Test functions must take 0 arguments".
 ---
 
