@@ -31,6 +31,11 @@ _curl_binary() {
   curl -s -f "$@" "${AUTH[@]}"
 }
 
+# Build a JSON object of strings: _json_object key value [key value...]
+_json_object() {
+  python3 -c 'import json, sys; a = sys.argv[1:]; print(json.dumps(dict(zip(a[::2], a[1::2]))))' "$@"
+}
+
 cmd_search() {
   local query="${1:?Usage: search <query> [page]}"
   local page="${2:-1}"
@@ -94,14 +99,14 @@ cmd_upload() {
   fi
 
   local form_args=(-F "document=@${filepath}")
-  [[ -n "$title" ]] && form_args+=(-F "title=${title}")
-  [[ -n "$correspondent" ]] && form_args+=(-F "correspondent=${correspondent}")
-  [[ -n "$doctype" ]] && form_args+=(-F "document_type=${doctype}")
+  [[ -n "$title" ]] && form_args+=(--form-string "title=${title}")
+  [[ -n "$correspondent" ]] && form_args+=(--form-string "correspondent=${correspondent}")
+  [[ -n "$doctype" ]] && form_args+=(--form-string "document_type=${doctype}")
 
   if [[ -n "$tags_csv" ]]; then
     IFS=',' read -ra tag_arr <<< "$tags_csv"
     for tag in "${tag_arr[@]}"; do
-      form_args+=(-F "tags=${tag}")
+      form_args+=(--form-string "tags=${tag}")
     done
   fi
 
@@ -213,7 +218,7 @@ cmd_tag_create() {
   local color="${2:-#a6cee3}"
   _curl -X POST "${PAPERLESS_URL}/api/tags/" \
     -H "Content-Type: application/json" \
-    -d "{\"name\": \"${name}\", \"color\": \"${color}\"}" | python3 -c "
+    -d "$(_json_object name "$name" color "$color")" | python3 -c "
 import sys, json
 tag = json.load(sys.stdin)
 print(f\"Created tag [{tag['id']}] {tag['name']}\")"
@@ -231,7 +236,7 @@ cmd_correspondent_create() {
   local name="${1:?Usage: correspondent-create <name>}"
   _curl -X POST "${PAPERLESS_URL}/api/correspondents/" \
     -H "Content-Type: application/json" \
-    -d "{\"name\": \"${name}\"}" | python3 -c "
+    -d "$(_json_object name "$name")" | python3 -c "
 import sys, json
 c = json.load(sys.stdin)
 print(f\"Created correspondent [{c['id']}] {c['name']}\")"
@@ -249,7 +254,7 @@ cmd_doctype_create() {
   local name="${1:?Usage: doctype-create <name>}"
   _curl -X POST "${PAPERLESS_URL}/api/document_types/" \
     -H "Content-Type: application/json" \
-    -d "{\"name\": \"${name}\"}" | python3 -c "
+    -d "$(_json_object name "$name")" | python3 -c "
 import sys, json
 dt = json.load(sys.stdin)
 print(f\"Created document type [{dt['id']}] {dt['name']}\")"
@@ -258,7 +263,8 @@ print(f\"Created document type [{dt['id']}] {dt['name']}\")"
 cmd_bulk() {
   local method="${1:?Usage: bulk <method> <doc_ids_csv> [params_json]}"
   local doc_ids_csv="${2:?Provide comma-separated document IDs}"
-  local params="${3:-{}}"
+  local empty='{}'
+  local params="${3:-$empty}"
 
   local doc_array
   doc_array=$(echo "$doc_ids_csv" | python3 -c "import sys; print('[' + sys.stdin.read().strip() + ']')")
